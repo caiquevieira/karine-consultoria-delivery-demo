@@ -141,6 +141,22 @@ function iniciarGaleria() {
   });
 }
 
+/* Comanda da seção de serviços: pausa a impressão até ela aparecer na tela */
+function iniciarImpressao() {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-imprimir-ao-ver]').forEach((el) => {
+    el.classList.add('aguardando-tela');
+    const obs = new IntersectionObserver((entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) {
+        el.classList.remove('aguardando-tela');
+        obs.disconnect();
+      }
+    }, { threshold: 0.35 });
+    obs.observe(el);
+  });
+}
+
 iniciarConsentimento();
 iniciarTracking();
 iniciarGaleria();
+iniciarImpressao();
